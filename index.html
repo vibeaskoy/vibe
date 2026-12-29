@@ -142,6 +142,10 @@ a.action:visited,a.action:hover,a.action:active{color:#fff!important;text-decora
 .staff img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:16px;}
 .staff-name{text-align:center;font-weight:800;margin-top:9px;font-size:clamp(15px,4vw,19px);}
 
+.section-title{margin:0 0 18px!important;font-size:19px!important;line-height:1.25;font-weight:800!important;letter-spacing:.055em;text-transform:uppercase;color:var(--ink)!important;display:flex;align-items:center;gap:10px;}
+.section-title:after{content:"";display:block;width:25px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--pink),var(--orange));margin-left:2px;}
+.price-heading .section-title,.discount-heading .section-title{color:#fff!important;margin:0!important;font-size:20px!important;letter-spacing:.09em;}
+.price-heading .section-title:after,.discount-heading .section-title:after{display:none;}
 .price-row,.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;}
 .price-card{overflow:hidden;padding:0;}
 .price-heading{padding:24px 22px 20px;text-align:center;background:linear-gradient(115deg,#172544,#26345c);color:#fff;}
@@ -312,7 +316,7 @@ button.action{
 <!-- PRISER -->
 <section id="prices">
   <div class="card price-card">
-    <div class="price-heading"><h3>PRISLISTE</h3></div>
+    <div class="price-heading"><h3 class="section-title">Prisliste</h3></div>
     <div class="price-list">
       <div class="price-row"><span>Hårklipp</span><strong>479,-</strong></div>
       <div class="price-row"><span>Rask maskinklipp</span><strong>249,-</strong></div>
@@ -326,7 +330,7 @@ button.action{
     </div>
   </div>
   <div class="card discounts-card">
-    <div class="discount-heading"><h3>RABATTER</h3></div>
+    <div class="discount-heading"><h3 class="section-title">Rabatter</h3></div>
     <div class="discount-list">
     <div class="discount-row"><strong>Klubb Kleppestø</strong><span>10% rabattkupong ved kjøp av 2 eller flere produkter.</span></div>
     <div class="discount-row"><strong>Ansatte på Kleppestø senter</strong><span>10% rabatt på produkter.</span></div>
@@ -339,7 +343,7 @@ button.action{
 <!-- ANSATTE -->
 <section id="staff">
   <div class="card">
-    <h3>Våre ansatte</h3>
+    <h3 class="section-title">Våre ansatte</h3>
     <div class="staff">
       <div><img src="therese.jpg" alt="Therese"><div class="staff-name">Therese</div></div>
       <div><img src="helene.jpg" alt="Helene"><div class="staff-name">Helene</div></div>
@@ -356,7 +360,7 @@ button.action{
 <!-- SPILL -->
 <section id="game">
   <div class="card">
-    <h3>🎮 VIBE MEMORY</h3>
+    <h3 class="section-title">VIBE MEMORY</h3>
     <p>Finn alle parene! Hvor få trekk klarer du?</p>
     <div class="game-stats"><span id="moves">Trekk: 0</span><span id="pairs">Par: 0/6</span></div>
     <div id="gameBoard"></div>
@@ -368,7 +372,7 @@ button.action{
 <!-- VIBE REACTION -->
 <section id="reaction">
   <div class="card">
-    <h3>⚡ VIBE REACTION</h3>
+    <h3 class="section-title">VIBE REACTION</h3>
     <p>Treff de lysende målene så fort du klarer. Hvor mange rekker du på 30 sekunder?</p>
     <div class="reaction-hud"><span>⏱ <b id="reactionTime">30</b></span><span>POENG <b id="reactionScore">0</b></span><span>🔥 COMBO <b id="reactionCombo">0</b></span></div>
     <div id="reactionArena" class="reaction-arena">
@@ -381,7 +385,7 @@ button.action{
 <!-- VIBE QUIZ -->
 <section id="quiz">
   <div class="card">
-    <h3>❓ VIBE QUIZ</h3>
+    <h3 class="section-title">VIBE QUIZ</h3>
     <p>Hvor mye kan du om hår og styling? 25 spørsmål venter!</p>
     <div class="game-stats"><span id="quizProgress">Spørsmål 1 av 5</span><span id="quizScore">Poeng: 0</span></div>
     <h3 id="quizQuestion" class="quiz-question"></h3>
@@ -395,7 +399,7 @@ button.action{
 <!-- VIBE PUZZLE -->
 <section id="puzzle">
   <div class="card">
-    <h3>🧩 VIBE PUZZLE</h3>
+    <h3 class="section-title">VIBE PUZZLE</h3>
     <p>Flytt brikkene og sett tallene i riktig rekkefølge. Det tomme feltet skal være sist!</p>
     <div class="game-stats"><span id="puzzleMoves">Trekk: 0</span><span id="puzzleTime">Tid: 0 sek</span></div>
     <div id="puzzleBoard" class="puzzle-board" aria-label="Skyvepuslespill"></div>
@@ -407,7 +411,7 @@ button.action{
 <!-- MIN HÅRREISE -->
 <section id="journey">
   <div class="card">
-    <h3>📸 Min hårreise</h3>
+    <h3 class="section-title">Min hårreise</h3>
     <button class="action" onclick="openNewVisit()">➕ Nytt besøk</button>
     <div id="journeyList"></div>
   </div>
@@ -427,7 +431,7 @@ button.action{
 <!-- INFO -->
 <section id="info">
   <div class="card hours-card">
-    <h3>Åpningstider</h3>
+    <h3 class="section-title">Åpningstider</h3>
     <div class="hours-row"><span>Hverdager</span><strong>10:00–21:00</strong></div>
     <div class="hours-row"><span>Lørdag</span><strong>10:00–18:00</strong></div>
     <div class="payment-hours">
@@ -437,14 +441,14 @@ button.action{
     </div>
   </div>
   <div class="card location-card">
-    <h3>📍 Finn oss</h3>
+    <h3 class="section-title">Finn oss</h3>
     <p class="salon-address"><strong>Gamle Kleppestøvegen 2</strong><br>5300 Kleppestø</p>
     <p class="salon-location-note">Vi ligger i <strong>1. etasje</strong>, ved hovedinngangen.</p>
     <iframe src="https://www.google.com/maps?q=Gamle+Kleppestøvegen+2,+5300+Kleppestø&output=embed"
       width="100%" height="200" style="border:0;border-radius:12px;" title="Kart til VIBE"></iframe>
   </div>
   <div class="card queue-info-card">
-    <h3>Slik fungerer køen</h3>
+    <h3 class="section-title">Slik fungerer køen</h3>
     <div class="queue-info-step"><span class="queue-info-number">1</span><div><strong>Betal online eller i salongen</strong><p>Du får kønummer når betalingen er registrert.</p></div></div>
     <div class="queue-info-step"><span class="queue-info-number">2</span><div><strong>Kjøp 1 klipp per person</strong><p>Da kommer alle i riktig kø.</p></div></div>
     <div class="queue-info-step"><span class="queue-info-number">3</span><div><strong>Følg med på venteskjermen</strong><p>Køen leses fra tallene øverst og nedover.</p></div></div>
