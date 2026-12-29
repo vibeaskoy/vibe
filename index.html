@@ -3,131 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vibe Askøy</title>
-
+<title>VIBE</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#f3a0bc">
+<meta name="theme-color" content="#101d3a">
 <link rel="apple-touch-icon" href="icon-192.png">
 
 <style>
+:root{
+  --navy:#101d3a;
+  --navy-soft:#1c2c50;
+  --pink:#f34591;
+  --pink-light:#ff9bc5;
+  --orange:#ff873f;
+  --cream:#fff0e8;
+  --white:#fffaf8;
+  --ink:#14213b;
+}
+*{box-sizing:border-box;}
 body{
   margin:0;
+  min-height:100vh;
+  color:var(--white);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  background:linear-gradient(160deg,#fde6ee,#fff3e4);
-  padding-bottom:120px;
+  background:
+    radial-gradient(ellipse at 0% 8%,rgba(243,69,145,.48),transparent 28%),
+    radial-gradient(ellipse at 100% 24%,rgba(255,135,63,.34),transparent 27%),
+    radial-gradient(ellipse at 0% 78%,rgba(255,135,63,.24),transparent 22%),
+    linear-gradient(155deg,#142344 0%,#101d3a 58%,#20254d 100%);
+  padding-bottom:94px;
 }
-
 header{
+  position:relative;
   text-align:center;
-  font-size:24px;
-  font-weight:bold;
-  padding:16px;
+  padding:24px 16px 22px;
+  color:#fff;
+  font-size:clamp(34px,9vw,48px);
+  line-height:1;
+  font-weight:300;
+  letter-spacing:.22em;
 }
-
-section{display:none;padding:16px;}
+section{display:none;padding:10px 16px 24px;}
 section.active{display:block;}
-
 .card{
-  background:#fff;
-  border-radius:16px;
+  background:var(--white);
+  color:var(--ink);
+  border-radius:22px;
   padding:16px;
-  margin-bottom:12px;
+  margin-bottom:16px;
+  box-shadow:0 12px 34px rgba(4,12,31,.16);
 }
-
-.video{position:relative;padding-bottom:56.25%;}
-.video iframe{position:absolute;width:100%;height:100%;border-radius:12px;border:0;}
-
-.staff{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
+.live-card{padding:10px;margin-bottom:18px;}
+.live-heading{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 5px 11px;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.live-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--pink);
+  box-shadow:0 0 0 4px rgba(243,69,145,.14);
+}
+.video{position:relative;padding-bottom:56.25%;overflow:hidden;border-radius:15px;background:#111d38;}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+a.action{
+  display:flex;
+  align-items:center;
+  justify-content:center;
   gap:12px;
+  width:calc(100% - 16px);
+  min-height:58px;
+  margin:18px auto 2px;
+  padding:13px 18px;
+  text-align:center;
+  background:linear-gradient(100deg,var(--pink) 0%,#ff7d9f 52%,var(--orange) 100%);
+  color:#fff!important;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:18px;
+  font-weight:750;
+  font-size:16px;
+  letter-spacing:.015em;
+  box-shadow:0 8px 22px rgba(243,69,145,.22);
 }
+a.action:visited,a.action:hover,a.action:active{color:#fff!important;text-decoration:none;}
+.payment-icon{font-size:20px;line-height:1;}
+.shortcut-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  margin:22px 2px 8px;
+}
+.shortcut{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:58px;
+  padding:12px 13px;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:16px;
+  color:#fff;
+  background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
+  box-shadow:0 5px 16px rgba(4,12,31,.12);
+  text-align:left;
+  font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;
+  cursor:pointer;
+}
+.shortcut-icon{font-size:21px;flex:0 0 auto;}
+.shortcut:active{transform:scale(.98);}
+.staff{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
 .staff img{width:100%;border-radius:12px;}
 .staff-name{text-align:center;font-weight:bold;margin-top:6px;}
-
-.price-row,.row{
-  display:flex;
-  justify-content:space-between;
-  padding:8px 0;
-  border-bottom:1px solid #eee;
-}
-
-#gameBoard{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  margin-top:12px;
-}
-
-/* Bunnmeny */
+.price-row,.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;}
+#gameBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;}
 .bottom-nav{
-  position:fixed;
-  bottom:0;left:0;
-  width:100%;
-  height:72px;
-  background:#fff;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  border-top:1px solid #ddd;
+  position:fixed;bottom:0;left:0;width:100%;height:72px;
+  padding-bottom:env(safe-area-inset-bottom);
+  background:rgba(12,25,52,.97);
+  display:flex;justify-content:space-around;align-items:center;
+  border-top:1px solid rgba(255,255,255,.14);
   z-index:99999;
+  backdrop-filter:blur(14px);
 }
 .bottom-nav button{
-  background:none;
-  border:none;
-  font-size:12px;
+  flex:1;background:none;border:0;color:rgba(255,255,255,.78);
+  font-size:11px;padding:12px 2px;cursor:pointer;
 }
-.bottom-nav button.active{
-  color:#FF4D8D;
-  font-weight:bold;
+.bottom-nav button.active{color:var(--pink-light);font-weight:800;}
+input,textarea{width:100%;padding:8px;border-radius:10px;border:1px solid #ccc;}
+button.action{
+  display:block;width:100%;margin-top:14px;padding:13px;
+  text-align:center;background:var(--pink);color:#fff;
+  border:0;border-radius:16px;font-weight:650;font-size:15px;
 }
-
-input,textarea{
-  width:100%;
-  padding:8px;
-  border-radius:10px;
-  border:1px solid #ccc;
-}
-a.action {
-  display: block;
-  margin-top: 14px;
-  padding: 14px;
-  text-align: center;
-  background: #FF4D8D;
-  color: #ffffff !important;
-  text-decoration: none;
-  border-radius: 30px;
-  font-weight: 600;
-  font-size: 16px;
-  box-shadow: 0 8px 20px rgba(255,77,141,0.25);
-}
-
-a.action:visited,
-a.action:hover,
-a.action:active {
-  color: #ffffff !important;
-  text-decoration: none;
-}
+@media(min-width:700px){
+  body{max-width:560px;margin:0 auto;padding-bottom:94px;}
+  .bottom-nav{left:50%;transform:translateX(-50%);max-width:560px;}
 }
 </style>
 </head>
 
 <body>
-
-<header>VIBE ASKØY</header>
+<header aria-label="VIBE">VIBE</header>
 
 <!-- LIVE -->
 <section id="live" class="active">
-  <div class="card">
-    <h3>🔴 Live</h3>
+  <div class="card live-card">
+    <div class="live-heading"><span class="live-dot"></span> LIVE FRA SALONGEN</div>
     <div class="video">
       <iframe src="https://www.youtube.com/embed/live_stream?channel=UC5bCGMPx1WhM3EgK8f6SJlw"
-              allowfullscreen></iframe>
+              title="Direktesending fra VIBE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
+  </div>
 
-    <a class="action" href="https://vibeaskyas.ordin.online/menu/vibe-askoy-as" target="_blank">
-      ✂️ Book deg inn i køen NÅ
-    </a>
+  <a class="action" href="https://vibeaskyas.ordin.online/menu/vibe-askoy-as" target="_blank" rel="noopener">
+    <span class="payment-icon" aria-hidden="true">▣</span>
+    BETAL HER FOR KØLAPP
+    <span aria-hidden="true">›</span>
+  </a>
+
+  <div class="shortcut-grid" aria-label="Snarveier">
+    <button class="shortcut" onclick="goTo('prices')"><span class="shortcut-icon">✂</span><span>Priser</span></button>
+    <button class="shortcut" onclick="goTo('staff')"><span class="shortcut-icon">✦</span><span>Ansatte</span></button>
+    <button class="shortcut" onclick="goTo('game')"><span class="shortcut-icon">▣</span><span>Spill</span></button>
+    <button class="shortcut" onclick="goTo('journey')"><span class="shortcut-icon">♡</span><span>Min hårreise</span></button>
   </div>
 </section>
 
@@ -139,11 +183,12 @@ a.action:active {
     <div class="price-row"><span>Rask maskinklipp</span><span>249</span></div>
     <div class="price-row"><span>Skjegg</span><span>249</span></div>
     <div class="price-row"><span>Luggklipp</span><span>249</span></div>
-    <div class="price-row"><span>Nakkestuss</span><span>249</span></div>    
+    <div class="price-row"><span>Nakkestuss</span><span>249</span></div>
     <div class="price-row"><span>Festivalstyling</span><span>479</span></div>
-    <div class="price-row"><span>Krøller</span><span>479</span></div>    
+    <div class="price-row"><span>Krøller</span><span>479</span></div>
     <div class="price-row"><span>Hårklipp,vask & føn</span><span>729</span></div>
-    <div class="price-row"><span>Vask og føn</span><span>479</span></div>  </div>
+    <div class="price-row"><span>Vask og føn</span><span>479</span></div>
+  </div>
 </section>
 
 <!-- ANSATTE -->
@@ -151,14 +196,14 @@ a.action:active {
   <div class="card">
     <h3>Våre ansatte</h3>
     <div class="staff">
-      <div><img src="therese.jpg"><div class="staff-name">Therese</div></div>
-      <div><img src="helene.jpg"><div class="staff-name">Helene</div></div>
-      <div><img src="andrea.jpg"><div class="staff-name">Andrea</div></div>
-      <div><img src="ilana.jpg"><div class="staff-name">Ilana</div></div>
-      <div><img src="torill.jpg"><div class="staff-name">Torill</div></div>
-      <div><img src="karmele.jpg"><div class="staff-name">Karmele</div></div>
-      <div><img src="anna.jpg"><div class="staff-name">Anna</div></div>    
-      <div><img src="hege.jpg"><div class="staff-name">Hege</div></div>
+      <div><img src="therese.jpg" alt="Therese"><div class="staff-name">Therese</div></div>
+      <div><img src="helene.jpg" alt="Helene"><div class="staff-name">Helene</div></div>
+      <div><img src="andrea.jpg" alt="Andrea"><div class="staff-name">Andrea</div></div>
+      <div><img src="ilana.jpg" alt="Ilana"><div class="staff-name">Ilana</div></div>
+      <div><img src="torill.jpg" alt="Torill"><div class="staff-name">Torill</div></div>
+      <div><img src="karmele.jpg" alt="Karmele"><div class="staff-name">Karmele</div></div>
+      <div><img src="anna.jpg" alt="Anna"><div class="staff-name">Anna</div></div>
+      <div><img src="hege.jpg" alt="Hege"><div class="staff-name">Hege</div></div>
     </div>
   </div>
 </section>
@@ -180,15 +225,14 @@ a.action:active {
     <button class="action" onclick="openNewVisit()">➕ Nytt besøk</button>
     <div id="journeyList"></div>
   </div>
-
   <div class="card" id="newVisit" style="display:none;">
     <h4>Nytt besøk</h4>
     <p>Før</p>
     <input type="file" accept="image/*" capture="camera" id="beforeInput">
-    <img id="beforePreview" style="width:100%;border-radius:12px;margin-top:6px;">
+    <img id="beforePreview" style="width:100%;border-radius:12px;margin-top:6px;" alt="Forhåndsvisning før">
     <p>Etter</p>
     <input type="file" accept="image/*" capture="camera" id="afterInput">
-    <img id="afterPreview" style="width:100%;border-radius:12px;margin-top:6px;">
+    <img id="afterPreview" style="width:100%;border-radius:12px;margin-top:6px;" alt="Forhåndsvisning etter">
     <textarea id="visitNote" placeholder="Notat (valgfritt)"></textarea>
     <button class="action" onclick="saveVisit()">💾 Lagre besøk</button>
   </div>
@@ -200,18 +244,18 @@ a.action:active {
     <h3>📍 Finn oss</h3>
     <p>Gamle Kleppestøvegen 2<br>5300 Kleppestø</p>
     <iframe src="https://www.google.com/maps?q=Gamle+Kleppestøvegen+2,+5300+Kleppestø&output=embed"
-      width="100%" height="200" style="border:0;border-radius:12px;"></iframe>
+      width="100%" height="200" style="border:0;border-radius:12px;" title="Kart til VIBE"></iframe>
   </div>
 </section>
 
 <!-- MENY -->
-<nav class="bottom-nav">
-  <button onclick="show('live', this)" class="active">Live</button>
-  <button onclick="show('prices', this)">Priser</button>
-  <button onclick="show('staff', this)">Ansatte</button>
-  <button onclick="show('game', this)">Spill</button>
-  <button onclick="show('journey', this)">Min hårreise</button>
-  <button onclick="show('info', this)">Info</button>
+<nav class="bottom-nav" aria-label="Hovedmeny">
+  <button data-section="live" onclick="show('live', this)" class="active">Live</button>
+  <button data-section="prices" onclick="show('prices', this)">Priser</button>
+  <button data-section="staff" onclick="show('staff', this)">Ansatte</button>
+  <button data-section="game" onclick="show('game', this)">Spill</button>
+  <button data-section="journey" onclick="show('journey', this)">Min hårreise</button>
+  <button data-section="info" onclick="show('info', this)">Info</button>
 </nav>
 
 <script>
@@ -221,11 +265,14 @@ function show(id,btn){
   document.getElementById(id)?.classList.add("active");
   btn?.classList.add("active");
 }
+function goTo(id){
+  const btn=document.querySelector('.bottom-nav button[data-section="'+id+'"]');
+  show(id,btn);
+}
 
 /* Spill */
 const icons=["✂️","💇‍♀️","💈","🪮","✂️","💇‍♀️","💈","🪮"];
 let first=null,lock=false,moves=0;
-
 function setupGame(){
   const b=document.getElementById("gameBoard");
   if(!b) return;
@@ -255,11 +302,7 @@ function resetGame(){setupGame();}
 
 /* Min hårreise */
 let visits=JSON.parse(localStorage.getItem("journeyVisits")||"[]");
-
-function openNewVisit(){
-  document.getElementById("newVisit").style.display="block";
-}
-
+function openNewVisit(){document.getElementById("newVisit").style.display="block";}
 function preview(input,img){
   const f=input.files[0]; if(!f) return;
   const r=new FileReader();
@@ -268,7 +311,6 @@ function preview(input,img){
 }
 beforeInput?.addEventListener("change",e=>preview(e.target,beforePreview));
 afterInput?.addEventListener("change",e=>preview(e.target,afterPreview));
-
 function saveVisit(){
   if(!beforePreview.src||!afterPreview.src) return alert("Ta både før- og etterbilde");
   visits.unshift({
@@ -289,31 +331,19 @@ function renderVisits(){
       <div class="card">
         <strong>${v.date}</strong>
         <div style="display:flex;gap:6px;margin-top:6px;">
-          <img src="${v.before}" style="width:50%;border-radius:10px;">
-          <img src="${v.after}" style="width:50%;border-radius:10px;">
+          <img src="${v.before}" style="width:50%;border-radius:10px;" alt="Før">
+          <img src="${v.after}" style="width:50%;border-radius:10px;" alt="Etter">
         </div>
         <p>${v.note||""}</p>
       </div>`;
   });
 }
-
 document.addEventListener("DOMContentLoaded",()=>{
   show("live",document.querySelector(".bottom-nav button"));
   setupGame();
   renderVisits();
-  if("serviceWorker"in navigator){
-    navigator.serviceWorker.register("sw.js");
-  }
+  if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js");}
 });
 </script>
-
 </body>
 </html>
-
-
-
-
-
-
-
-
