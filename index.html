@@ -148,11 +148,14 @@ a.action:visited,a.action:hover,a.action:active{color:#fff!important;text-decora
 .price-heading>span{font-size:34px;font-weight:650;letter-spacing:.08em;color:#ff914d;}
 .price-heading>span:first-letter{color:#ed4ba9;}
 .price-heading h3{margin:4px 0 2px;font-size:22px;letter-spacing:.1em;color:#fff;}
-.price-heading p{margin:4px 0 0;color:#d9ddec;font-size:13px;}
+
 .price-list{padding:14px 22px 20px;}
 .price-row{align-items:center;padding:12px 0;border-bottom:1px solid #e9e7e8;font-size:15px;}
 .price-row strong{color:#ed4ba9;font-size:16px;white-space:nowrap;}
-.discounts-card h3{margin-top:0;}
+.discounts-card{overflow:hidden;padding:0;}
+.discount-heading{padding:24px 22px 20px;text-align:center;background:linear-gradient(115deg,#172544,#26345c);color:#fff;}
+.discount-heading h3{margin:0;font-size:22px;letter-spacing:.1em;color:#fff;}
+.discount-list{padding:14px 22px 20px;}
 .discount-row{display:flex;flex-direction:column;gap:4px;padding:13px 0;border-bottom:1px solid #eee;}
 .discount-row strong{color:#172544;}
 .discount-row span{font-size:14px;line-height:1.45;color:#515a6d;}
@@ -291,7 +294,7 @@ button.action{
 <!-- PRISER -->
 <section id="prices">
   <div class="card price-card">
-    <div class="price-heading"><h3>PRISLISTE</h3><p>Drop-in frisør · Kleppestø</p></div>
+    <div class="price-heading"><h3>PRISLISTE</h3></div>
     <div class="price-list">
       <div class="price-row"><span>Hårklipp</span><strong>479,-</strong></div>
       <div class="price-row"><span>Rask maskinklipp</span><strong>249,-</strong></div>
@@ -305,11 +308,13 @@ button.action{
     </div>
   </div>
   <div class="card discounts-card">
-    <h3>Rabatter</h3>
+    <div class="discount-heading"><h3>RABATTER</h3></div>
+    <div class="discount-list">
     <div class="discount-row"><strong>Klubb Kleppestø</strong><span>10% rabattkupong ved kjøp av 2 eller flere produkter.</span></div>
     <div class="discount-row"><strong>Ansatte på Kleppestø senter</strong><span>10% rabatt på produkter.</span></div>
     <div class="discount-row"><strong>Askøy24-abonnenter</strong><span>10% rabatt på produkter.</span></div>
     <div class="discount-row"><strong>Fryd-medlemmer</strong><span>10% rabatt på produkter.</span></div>
+    </div>
   </div>
 </section>
 
