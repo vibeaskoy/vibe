@@ -159,6 +159,12 @@ a.action:visited,a.action:hover,a.action:active{color:#fff!important;text-decora
 .discount-row{display:flex;flex-direction:column;gap:4px;padding:13px 0;border-bottom:1px solid #eee;}
 .discount-row strong{color:#172544;}
 .discount-row span{font-size:14px;line-height:1.45;color:#515a6d;}
+.hours-card h3{margin-top:0;}
+.hours-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e9e7e8;font-size:15px;}
+.hours-row strong{color:#ed4ba9;white-space:nowrap;}
+.payment-hours{margin-top:18px;padding:14px 16px;border-radius:14px;background:#f5eaf1;}
+.payment-hours h4{margin:0 0 4px;color:#172544;font-size:15px;}
+.payment-hours .hours-row:last-child{border-bottom:0;padding-bottom:2px;}
 .salon-address{font-size:17px;line-height:1.5;margin:12px 0;}
 .salon-location-note{padding:12px 14px;border-radius:12px;background:#f5eaf1;color:#172544;line-height:1.45;}
 
@@ -412,6 +418,16 @@ button.action{
 
 <!-- INFO -->
 <section id="info">
+  <div class="card hours-card">
+    <h3>Åpningstider</h3>
+    <div class="hours-row"><span>Hverdager</span><strong>10:00–21:00</strong></div>
+    <div class="hours-row"><span>Lørdag</span><strong>10:00–18:00</strong></div>
+    <div class="payment-hours">
+      <h4>Online-betaling</h4>
+      <div class="hours-row"><span>Hverdager</span><strong>10:15–18:00</strong></div>
+      <div class="hours-row"><span>Lørdag</span><strong>10:15–15:30</strong></div>
+    </div>
+  </div>
   <div class="card location-card">
     <h3>📍 Finn oss</h3>
     <p class="salon-address"><strong>Gamle Kleppestøvegen 2</strong><br>5300 Kleppestø</p>
