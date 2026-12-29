@@ -212,7 +212,7 @@ button.action{
     <div class="feature-panel" id="powerPanel" hidden>
       <div class="power-message" id="powerMessage">DU ER UNIK</div>
       <p class="power-sub" id="powerSub">Det finnes bare én av deg. La det synes!</p>
-      <button class="power-button" onclick="newPowerboost()">Trekk et nytt kort ✨</button>
+      <button class="power-button" onclick="newPowerboost()">Gi meg en ny boost ✨</button>
     </div>
 
     <button class="feature-item" onclick="toggleFeature('musicPanel')" aria-controls="musicPanel" aria-expanded="false">
@@ -370,12 +370,35 @@ function resetGame(){setupGame();}
 
 const powerboosts=[
   ["DU ER UNIK","Det finnes bare én av deg. La det synes!"],
-  ["DU ER GOD NOK","Akkurat slik du er. Akkurat nå."],
-  ["DU HAR DETTE!","Små steg kan føre til store ting."],
-  ["TA PLASS!","Du trenger ikke gjøre deg mindre for å passe inn."],
-  ["DU STRÅLER","Husk å gi deg selv litt av den energien du gir andre."],
-  ["NY DAG. NY ENERGI.","Du får alltid en ny mulighet til å starte på nytt."],
-  ["TRO PÅ DEG SELV","Du er sterkere enn du tror."]
+  ["DU ER GOD NOK","Akkurat slik du er. Du trenger ikke bevise noe."],
+  ["DU HAR DETTE!","Du har mer styrke i deg enn du aner."],
+  ["TA PLASS!","Du fortjener å bli sett og hørt."],
+  ["DU STRÅLER","Ikke demp lyset ditt for å passe inn."],
+  ["NY DAG. NY ENERGI.","Hver dag gir deg en ny mulighet."],
+  ["TRO PÅ DEG SELV","Du kan mer enn du tror."],
+  ["DU ER VERDIFULL","Verdien din måles ikke i hva du rekker å gjøre."],
+  ["VELG DEG SELV","Det er lov å prioritere det som gjør deg godt."],
+  ["DU ER STERK","Også på dager der du bare tar ett lite steg."],
+  ["SKINN VIDERE","Verden trenger din helt egne energi."],
+  ["DU FORTJENER GLEDE","Gi plass til det som får deg til å smile."],
+  ["ALT BEGYNNER MED DEG","Et lite valg kan bli starten på noe stort."],
+  ["VÆR STOLT AV DEG","Se hvor langt du allerede har kommet."],
+  ["DU ER MER ENN NOK","Du trenger ikke være perfekt for å være fantastisk."],
+  ["SLIPP DEG LØS","Litt mer latter. Litt mer liv. Litt mer deg."],
+  ["GJØR DIN GREIE","Din vei trenger ikke ligne noen andres."],
+  ["DU ER FULL AV MULIGHETER","Det er aldri for sent å prøve noe nytt."],
+  ["PUST. SMIL. KJØR PÅ.","Du trenger ikke ha alt på stell for å komme videre."],
+  ["DU SPRER GOD ENERGI","Det du gir verden, setter spor."],
+  ["VÆR DIN EGEN HEIA-GJENG","Snakk til deg selv som til en du er glad i."],
+  ["DU KAN STARTE PÅ NYTT","En ny retning begynner med ett lite steg."],
+  ["STOL PÅ DIN EGEN GLØD","Du trenger ikke andres tillatelse til å skinne."],
+  ["DU ER MODIG","Å prøve er også en seier."],
+  ["GODE TING ER PÅ VEI","Hold hjertet åpent for nye muligheter."],
+  ["DU ER EN SOLSTRÅLE","Ta med deg smilet ditt videre."],
+  ["FEIR DE SMÅ SEIRENE","Hvert steg fremover teller."],
+  ["DU SKAPER DIN EGEN VIBE","Velg det som gir deg energi."],
+  ["IKKE GLEM DEG SELV","Du fortjener den samme omtanken du gir andre."],
+  ["I DAG ER DIN DAG","Gå ut og møt den med din egen glød."]
 ];
 function toggleFeature(id){
   const panel=document.getElementById(id);
