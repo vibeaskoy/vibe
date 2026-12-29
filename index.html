@@ -116,7 +116,10 @@ a.action:visited,a.action:hover,a.action:active{color:#fff!important;text-decora
 }
 .shortcut-icon{font-size:21px;flex:0 0 auto;}
 .shortcut:active{transform:scale(.98);}
-.feature-menu{display:grid;grid-template-columns:1fr;gap:9px;margin:18px 0 4px;}
+.feature-menu{display:grid;grid-template-columns:1fr;gap:9px;margin:34px 0 8px;}
+.game-panel p{margin:0 0 10px;font-size:14px;color:#34415b;}
+.game-launch{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border:0;border-radius:11px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;text-align:left;cursor:pointer;}
+.game-launch span{font-size:10px;letter-spacing:.05em;color:var(--pink-light);}
 .feature-item{width:100%;min-height:48px;display:flex;align-items:center;gap:11px;padding:11px 15px;border:1px solid rgba(255,255,255,.28);border-radius:13px;background:rgba(255,255,255,.09);color:#fff;text-align:left;font:650 13px inherit;letter-spacing:.035em;cursor:pointer;}
 .feature-icon{font-size:19px;color:var(--pink-light);width:22px;text-align:center;}
 .feature-chevron{margin-left:auto;font-size:18px;color:rgba(255,255,255,.7);}
@@ -220,6 +223,13 @@ button.action{
       <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/5ROPmkOFP9M7Uo9OeBfpp0?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="VIBE på Spotify"></iframe>
       <a class="spotify-link" href="https://open.spotify.com/track/5ROPmkOFP9M7Uo9OeBfpp0" target="_blank" rel="noopener">ÅPNE VIBE PÅ SPOTIFY ↗</a>
     </div>
+    <button class="feature-item" onclick="toggleFeature('gamePanel')" aria-controls="gamePanel" aria-expanded="false">
+      <span class="feature-icon">✧</span><span>VIBE GAME</span><span class="feature-chevron">⌄</span>
+    </button>
+    <div class="feature-panel game-panel" id="gamePanel" hidden>
+      <p>Velg et spill mens du venter.</p>
+      <button class="game-launch" onclick="goTo('game')">🧠 VIBE MEMORY <span>SPILL NÅ ›</span></button>
+    </div>
   </div>
 </section>
 
@@ -308,7 +318,6 @@ button.action{
   <button data-section="live" onclick="show('live', this)" class="active"><span aria-hidden="true">●</span><span>LIVE</span></button>
   <button data-section="prices" onclick="show('prices', this)"><span aria-hidden="true">✂</span><span>PRISER</span></button>
   <button data-section="staff" onclick="show('staff', this)"><span aria-hidden="true">✦</span><span>ANSATTE</span></button>
-  <button data-section="game" onclick="show('game', this)"><span aria-hidden="true">✧</span><span>VIBE GAME</span></button>
   <button data-section="info" onclick="show('info', this)"><span aria-hidden="true">ⓘ</span><span>INFO</span></button>
 </nav>
 
