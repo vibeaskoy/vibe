@@ -116,18 +116,18 @@ a.action:visited,a.action:hover,a.action:active{color:#fff!important;text-decora
 }
 .shortcut-icon{font-size:21px;flex:0 0 auto;}
 .shortcut:active{transform:scale(.98);}
-.power-card,.music-card{
-  margin:18px 0 0;padding:20px;border-radius:20px;
-  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,240,232,.96));
-  color:var(--ink);box-shadow:0 10px 28px rgba(4,12,31,.16);
-}
-.power-kicker,.music-title{font-size:12px;font-weight:850;letter-spacing:.12em;color:#d83c83;}
-.power-message{font-size:clamp(25px,6vw,36px);font-weight:900;letter-spacing:.02em;margin-top:12px;}
-.power-sub{font-size:15px;line-height:1.45;margin:7px 0 15px;}
-.power-button{border:0;border-radius:999px;padding:11px 17px;background:var(--navy);color:#fff;font-weight:750;cursor:pointer;}
-.music-card p{margin:7px 0 13px;color:#34415b;}
-.music-card iframe{display:block;border:0;}
-.spotify-link{display:inline-block;margin-top:12px;color:#176b45;font-size:12px;font-weight:850;text-decoration:none;letter-spacing:.04em;}
+.feature-menu{display:grid;grid-template-columns:1fr;gap:9px;margin:18px 0 4px;}
+.feature-item{width:100%;min-height:48px;display:flex;align-items:center;gap:11px;padding:11px 15px;border:1px solid rgba(255,255,255,.28);border-radius:13px;background:rgba(255,255,255,.09);color:#fff;text-align:left;font:650 13px inherit;letter-spacing:.035em;cursor:pointer;}
+.feature-icon{font-size:19px;color:var(--pink-light);width:22px;text-align:center;}
+.feature-chevron{margin-left:auto;font-size:18px;color:rgba(255,255,255,.7);}
+.feature-panel{margin-top:-3px;padding:15px 16px;border-radius:0 0 14px 14px;background:rgba(255,250,248,.97);color:var(--ink);}
+.feature-panel[hidden]{display:none;}
+.power-message{font-size:clamp(21px,5vw,28px);font-weight:900;letter-spacing:.02em;margin-top:2px;}
+.power-sub{font-size:14px;line-height:1.4;margin:6px 0 12px;}
+.power-button{border:0;border-radius:999px;padding:9px 14px;background:var(--navy);color:#fff;font-weight:750;cursor:pointer;}
+.music-panel p{margin:0 0 10px;color:#34415b;font-size:14px;}
+.music-panel iframe{display:block;border:0;}
+.spotify-link{display:inline-block;margin-top:10px;color:#176b45;font-size:11px;font-weight:850;text-decoration:none;letter-spacing:.04em;}
 #gameBoard{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
 .game-tile{aspect-ratio:1;display:grid;place-items:center;border:1px solid #d8dce7;border-radius:15px;background:linear-gradient(145deg,#26395f,#172544);color:#fff;font-size:clamp(23px,6vw,34px);cursor:pointer;box-shadow:0 4px 10px rgba(10,20,45,.12);}
 .game-tile.revealed,.game-tile.matched{background:linear-gradient(145deg,#ffe0ed,#fff1e6);color:#172544;}
@@ -202,18 +202,24 @@ button.action{
     <span aria-hidden="true">›</span>
   </a>
 
-  <div class="power-card">
-    <div class="power-kicker">✦ DAGENS POWERBOOST</div>
-    <div id="powerMessage" class="power-message">DU ER UNIK</div>
-    <p id="powerSub" class="power-sub">Det finnes bare én av deg. La det synes!</p>
-    <button class="power-button" onclick="newPowerboost()">Trekk et nytt kort ✨</button>
-  </div>
+  <div class="feature-menu" aria-label="VIBE-opplevelser">
+    <button class="feature-item" onclick="toggleFeature('powerPanel')" aria-controls="powerPanel" aria-expanded="false">
+      <span class="feature-icon">✦</span><span>DAGENS POWERBOOST</span><span class="feature-chevron">⌄</span>
+    </button>
+    <div class="feature-panel" id="powerPanel" hidden>
+      <div class="power-message" id="powerMessage">DU ER UNIK</div>
+      <p class="power-sub" id="powerSub">Det finnes bare én av deg. La det synes!</p>
+      <button class="power-button" onclick="newPowerboost()">Trekk et nytt kort ✨</button>
+    </div>
 
-  <div class="music-card">
-    <div class="music-title">♫ VIBE MUSIC</div>
-    <p>Sett stemningen mens du venter.</p>
-    <iframe style="border-radius:14px" src="https://open.spotify.com/embed/track/5ROPmkOFP9M7Uo9OeBfpp0?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="VIBE på Spotify"></iframe>
-    <a class="spotify-link" href="https://open.spotify.com/track/5ROPmkOFP9M7Uo9OeBfpp0" target="_blank" rel="noopener">ÅPNE VIBE PÅ SPOTIFY ↗</a>
+    <button class="feature-item" onclick="toggleFeature('musicPanel')" aria-controls="musicPanel" aria-expanded="false">
+      <span class="feature-icon">♫</span><span>VIBE MUSIC</span><span class="feature-chevron">⌄</span>
+    </button>
+    <div class="feature-panel music-panel" id="musicPanel" hidden>
+      <p>Sett stemningen mens du venter.</p>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/5ROPmkOFP9M7Uo9OeBfpp0?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="VIBE på Spotify"></iframe>
+      <a class="spotify-link" href="https://open.spotify.com/track/5ROPmkOFP9M7Uo9OeBfpp0" target="_blank" rel="noopener">ÅPNE VIBE PÅ SPOTIFY ↗</a>
+    </div>
   </div>
 </section>
 
@@ -362,6 +368,13 @@ const powerboosts=[
   ["NY DAG. NY ENERGI.","Du får alltid en ny mulighet til å starte på nytt."],
   ["TRO PÅ DEG SELV","Du er sterkere enn du tror."]
 ];
+function toggleFeature(id){
+  const panel=document.getElementById(id);
+  const button=document.querySelector('[aria-controls="'+id+'"]');
+  const opening=panel.hidden;
+  panel.hidden=!opening;
+  button.setAttribute("aria-expanded",String(opening));
+}
 function newPowerboost(){
   const n=Math.floor(Math.random()*powerboosts.length);
   document.getElementById("powerMessage").textContent=powerboosts[n][0];
