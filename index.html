@@ -137,8 +137,11 @@ a.action:visited,a.action:hover,a.action:active{color:#fff!important;text-decora
 .game-tile.matched{opacity:.55;cursor:default;}
 .game-stats{display:flex;justify-content:space-between;gap:8px;margin:12px 0;font-weight:750;font-size:14px;}
 .staff{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
-.staff img{width:100%;border-radius:12px;}
-.staff-name{text-align:center;font-weight:bold;margin-top:6px;}
+.staff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;align-items:start;}
+.staff>div{min-width:0;text-align:center;}
+.staff img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:16px;}
+.staff-name{text-align:center;font-weight:800;margin-top:9px;font-size:clamp(15px,4vw,19px);}
+
 .price-row,.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;}
 .price-card{overflow:hidden;padding:0;}
 .price-heading{padding:24px 22px 20px;text-align:center;background:linear-gradient(115deg,#172544,#26345c);color:#fff;}
