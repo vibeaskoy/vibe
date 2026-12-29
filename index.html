@@ -324,7 +324,7 @@ button.action{
 <section id="quiz">
   <div class="card">
     <h3>❓ VIBE QUIZ</h3>
-    <p>Hvor mye kan du om hår og styling? Svar på fem spørsmål!</p>
+    <p>Hvor mye kan du om hår og styling? 25 spørsmål venter!</p>
     <div class="game-stats"><span id="quizProgress">Spørsmål 1 av 5</span><span id="quizScore">Poeng: 0</span></div>
     <h3 id="quizQuestion" class="quiz-question"></h3>
     <div id="quizAnswers" class="quiz-answers"></div>
@@ -445,7 +445,27 @@ const quizQuestions=[
  {q:"Hva betyr det å føne håret?",a:["Å klippe det i etapper","Å tørke og forme det med føner","Å farge det mørkere","Å vaske det med kaldt vann"],correct:1,why:"Føning bruker luft til å tørke og forme håret."},
  {q:"Hvilket verktøy brukes vanligvis til å lage krøller?",a:["Hårføner uten munnstykke","Barberkost","Krølltang","Neglefil"],correct:2,why:"En krølltang former håret i krøller ved hjelp av varme."},
  {q:"Hva er en hårkur først og fremst laget for?",a:["Å pleie håret mer intensivt","Å klippe bort slitte tupper","Å feste hårstrikker","Å rense hårbørsten"],correct:0,why:"En hårkur gir mer intensiv pleie enn vanlig balsam."},
- {q:"Hva bør du gjøre før bruk av varmeverktøy?",a:["Fukte håret ekstra mye","Bruke varmebeskyttelse","Ha i tørrsjampo","Gre håret bakover"],correct:1,why:"Varmebeskyttelse bidrar til å redusere belastningen fra varmeverktøy."}
+ {q:"Hva bør du gjøre før bruk av varmeverktøy?",a:["Fukte håret ekstra mye","Bruke varmebeskyttelse","Ha i tørrsjampo","Gre håret bakover"],correct:1,why:"Varmebeskyttelse bidrar til å redusere belastningen fra varmeverktøy."},
+ {q:"Hva brukes tørrsjampo vanligvis til?",a:["Å lysne håret","Å gi permanent form","Å erstatte hårkur","Å friske opp håret mellom hårvask"],correct:3,why:"Tørrsjampo absorberer noe olje og kan friske opp håret mellom vask."},
+ {q:"Hva menes med ettervekst?",a:["Hår som har vokst ut ved røttene","Hår som har blitt klippet kort","Slitte hårtupper","Hår som har krøllet seg"],correct:0,why:"Ettervekst er den nye hårveksten nær hodebunnen etter farging."},
+ {q:"Hvilket verktøy er laget for å gre ut floker skånsomt?",a:["Rettejern","Barberkniv","Bredtannet kam","Krølltang"],correct:2,why:"En bredtannet kam kan hjelpe med å løse opp floker mer skånsomt."},
+ {q:"Hva gjør hårspray?",a:["Vasker håret","Hjelper med å holde frisyren på plass","Fjerner hårfarge","Gir håret permanent krøll"],correct:1,why:"Hårspray brukes for å holde frisyren på plass."},
+ {q:"Hva er balayage?",a:["En type hårbørste","En klippeteknikk for pannelugg","En hårkur","En frihåndsteknikk for fargespill i håret"],correct:3,why:"Balayage er en frihåndsteknikk som gir myke, ofte naturlige fargeoverganger."},
+ {q:"Hva betyr det å stusse håret?",a:["Å klippe litt av lengdene eller tuppene","Å farge håret rødt","Å vaske håret grundig","Å sette håret opp"],correct:0,why:"Å stusse betyr å klippe litt av håret, ofte for å friske opp tuppene."},
+ {q:"Hva brukes en diffuser ofte til?",a:["Å rette ut håret","Å barbere nakken","Å fremheve naturlige krøller og bølger ved føning","Å fjerne floker"],correct:2,why:"En diffuser fordeler luftstrømmen og kan hjelpe med å fremheve krøller og bølger."},
+ {q:"Hva er hovedformålet med varmebeskyttelse?",a:["Å gjøre håret mørkere","Å redusere belastningen fra varmeverktøy","Å få håret til å vokse raskere","Å fjerne flass"],correct:1,why:"Varmebeskyttelse bidrar til å redusere skader og uttørking fra varme."},
+ {q:"Hvilket produkt brukes ofte for ekstra tekstur og en matt finish?",a:["Balsam","Hårolje","Hårkur","Teksturspray"],correct:3,why:"Teksturspray gir ofte mer grep, volum og en mindre blank finish."},
+ {q:"Hva er en pannelugg?",a:["Hår som faller over pannen","Hår som er klippet i nakken","En type hårfarge","En flette bak på hodet"],correct:0,why:"Pannelugg er hår som er klippet slik at det faller over pannen."},
+ {q:"Hva er skjeggolje vanligvis laget for?",a:["Å farge skjegget permanent","Å fjerne skjegget","Å pleie skjegg og huden under","Å gi skjegget krøller"],correct:2,why:"Skjeggolje kan mykgjøre skjegget og pleie huden under."},
+ {q:"Hva er en klassisk hestehale?",a:["En flette med tre deler","Hår samlet og festet bak eller oppe på hodet","En kort pannelugg","En type permanent"],correct:1,why:"I en hestehale samles håret og festes med strikk."},
+ {q:"Hva menes med volum i håret?",a:["At håret er vått","At håret er helt rett","At håret er nyfarget","At håret ser fyldigere og løftet ut"],correct:3,why:"Volum beskriver fylde og løft i håret."},
+ {q:"Hva er en hårskille?",a:["Linjen der håret deles i ulike retninger","En type hårkur","En teknikk for å barbere skjegg","En hårstrikk"],correct:0,why:"Hårskillet er linjen der håret deles, for eksempel midtskill eller sideskill."},
+ {q:"Hva brukes en rundbørste ofte til ved føning?",a:["Å fjerne hårfarge","Å klippe rette linjer","Å forme håret og skape volum eller bøy","Å vaske hodebunnen"],correct:2,why:"Rundbørsten hjelper med å forme håret og skape volum eller bøy under føning."},
+ {q:"Hva er en fade-klipp?",a:["En klipp med helt lik lengde overalt","En gradvis overgang fra kort til lengre hår","En type hårkur","En fargeteknikk med folie"],correct:1,why:"Fade er en klippeteknikk med en gradvis overgang mellom korte lengder."},
+ {q:"Hva er hovedforskjellen på sjampo og balsam?",a:["Sjampo renser, balsam pleier og gjør håret lettere å gre","Balsam brukes bare til styling","Sjampo gir alltid permanent volum","Det er ingen forskjell"],correct:0,why:"Sjampo renser hår og hodebunn, mens balsam pleier håret."},
+ {q:"Hva brukes hårklyper ofte til under styling?",a:["Å farge håret","Å tørke håret","Å klippe pannelugg","Å dele opp og holde hårseksjoner på plass"],correct:3,why:"Hårklyper holder seksjoner unna mens man jobber med resten av håret."},
+ {q:"Hva er en flette?",a:["Hår som er klippet i etasjer","Hår som er flettet sammen i mønster","En type hårspray","En teknikk for å føne glatt"],correct:1,why:"En flette lages ved å veve hårseksjoner sammen."},
+ {q:"Hvorfor er det lurt å gre håret forsiktig når det er vått?",a:["Vått hår kan være mer sårbart og lettere å strekke","Vått hår kan ikke floke seg","Det gjør hårfargen mørkere","Det gir automatisk mer volum"],correct:0,why:"Vått hår kan være mer elastisk og sårbart, så skånsom greing er lurt."}
 ];
 let quizIndex=0,quizPoints=0,quizAnswered=false;
 function renderQuiz(){
@@ -464,7 +484,7 @@ function answerQuiz(i){
 }
 function nextQuizQuestion(){
  if(!quizAnswered)return;
- if(quizIndex===quizQuestions.length-1){document.getElementById("quizQuestion").textContent="Du fikk "+quizPoints+" av "+quizQuestions.length+" poeng! "+(quizPoints===5?"Full VIBE-score! 🏆":"Bra spilt! ✨");document.getElementById("quizAnswers").innerHTML="";document.getElementById("quizFeedback").textContent="Prøv igjen og se om du slår rekorden din.";document.getElementById("quizNext").disabled=true;return;}
+ if(quizIndex===quizQuestions.length-1){document.getElementById("quizQuestion").textContent="Du fikk "+quizPoints+" av "+quizQuestions.length+" poeng! "+(quizPoints===quizQuestions.length?"Full VIBE-score! 🏆":"Bra spilt! ✨");document.getElementById("quizAnswers").innerHTML="";document.getElementById("quizFeedback").textContent="Prøv igjen og se om du slår rekorden din.";document.getElementById("quizNext").disabled=true;return;}
  quizIndex++;renderQuiz();
 }
 function restartQuiz(){quizIndex=0;quizPoints=0;renderQuiz();}
