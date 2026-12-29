@@ -140,6 +140,22 @@ a.action:visited,a.action:hover,a.action:active{color:#fff!important;text-decora
 .staff img{width:100%;border-radius:12px;}
 .staff-name{text-align:center;font-weight:bold;margin-top:6px;}
 .price-row,.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;}
+.price-card{overflow:hidden;padding:0;}
+.price-heading{padding:24px 22px 20px;text-align:center;background:linear-gradient(115deg,#172544,#26345c);color:#fff;}
+.price-heading>span{font-size:34px;font-weight:650;letter-spacing:.08em;color:#ff914d;}
+.price-heading>span:first-letter{color:#ed4ba9;}
+.price-heading h3{margin:4px 0 2px;font-size:22px;letter-spacing:.1em;color:#fff;}
+.price-heading p{margin:4px 0 0;color:#d9ddec;font-size:13px;}
+.price-list{padding:14px 22px 20px;}
+.price-row{align-items:center;padding:12px 0;border-bottom:1px solid #e9e7e8;font-size:15px;}
+.price-row strong{color:#ed4ba9;font-size:16px;white-space:nowrap;}
+.discounts-card h3{margin-top:0;}
+.discount-row{display:flex;flex-direction:column;gap:4px;padding:13px 0;border-bottom:1px solid #eee;}
+.discount-row strong{color:#172544;}
+.discount-row span{font-size:14px;line-height:1.45;color:#515a6d;}
+.salon-address{font-size:17px;line-height:1.5;margin:12px 0;}
+.salon-location-note{padding:12px 14px;border-radius:12px;background:#f5eaf1;color:#172544;line-height:1.45;}
+
 #gameBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;}
 .makeover-preview{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px;background:radial-gradient(circle at 50% 20%,rgba(243,69,145,.25),transparent 48%),linear-gradient(145deg,#17294e,#101a35);color:#fff;margin:14px 0;padding:18px;}
 .makeover-hair{font-size:42px;line-height:1.1;filter:drop-shadow(0 0 9px rgba(255,145,77,.35));}
@@ -264,23 +280,33 @@ button.action{
       <button class="game-launch" onclick="goTo('reaction')">⚡ VIBE REACTION <span>SPILL NÅ ›</span></button>
       <button class="game-launch" onclick="goTo('quiz')">❓ VIBE QUIZ <span>SPILL NÅ ›</span></button>
       <button class="game-launch" onclick="goTo('puzzle')">🧩 VIBE PUZZLE <span>SPILL NÅ ›</span></button>
+      <button class="game-launch" onclick="goTo('journey')">♡ MIN HÅRREISE <span>ÅPNE ›</span></button>
     </div>
   </div>
 </section>
 
 <!-- PRISER -->
 <section id="prices">
-  <div class="card">
-    <h3>Prisliste</h3>
-    <div class="price-row"><span>Hårklipp</span><span>479</span></div>
-    <div class="price-row"><span>Rask maskinklipp</span><span>249</span></div>
-    <div class="price-row"><span>Skjegg</span><span>249</span></div>
-    <div class="price-row"><span>Luggklipp</span><span>249</span></div>
-    <div class="price-row"><span>Nakkestuss</span><span>249</span></div>
-    <div class="price-row"><span>Festivalstyling</span><span>479</span></div>
-    <div class="price-row"><span>Krøller</span><span>479</span></div>
-    <div class="price-row"><span>Hårklipp,vask & føn</span><span>729</span></div>
-    <div class="price-row"><span>Vask og føn</span><span>479</span></div>
+  <div class="card price-card">
+    <div class="price-heading"><span>VIBE</span><h3>PRISLISTE</h3><p>Drop-in frisør · Kleppestø</p></div>
+    <div class="price-list">
+      <div class="price-row"><span>Hårklipp</span><strong>479,-</strong></div>
+      <div class="price-row"><span>Rask maskinklipp</span><strong>249,-</strong></div>
+      <div class="price-row"><span>Skjegg</span><strong>249,-</strong></div>
+      <div class="price-row"><span>Luggklipp</span><strong>249,-</strong></div>
+      <div class="price-row"><span>Nakkestuss</span><strong>249,-</strong></div>
+      <div class="price-row"><span>Festivalstyling</span><strong>479,-</strong></div>
+      <div class="price-row"><span>Krøller</span><strong>479,-</strong></div>
+      <div class="price-row"><span>Hårklipp, vask & føn</span><strong>729,-</strong></div>
+      <div class="price-row"><span>Vask og føn</span><strong>479,-</strong></div>
+    </div>
+  </div>
+  <div class="card discounts-card">
+    <h3>🎁 Rabatter</h3>
+    <div class="discount-row"><strong>Klubb Kleppestø</strong><span>10% rabattkupong ved kjøp av 2 eller flere produkter.</span></div>
+    <div class="discount-row"><strong>Ansatte på Kleppestø senter</strong><span>10% rabatt på produkter.</span></div>
+    <div class="discount-row"><strong>Askøy24-abonnenter</strong><span>10% rabatt på produkter.</span></div>
+    <div class="discount-row"><strong>Fryd-medlemmer</strong><span>10% rabatt på produkter.</span></div>
   </div>
 </section>
 
@@ -374,14 +400,10 @@ button.action{
 
 <!-- INFO -->
 <section id="info">
-  <div class="card">
-    <h3>♡ Min hårreise</h3>
-    <p>Ta vare på før- og etterbildene dine.</p>
-    <button class="action" onclick="goTo('journey')">Åpne Min hårreise</button>
-  </div>
-  <div class="card">
+  <div class="card location-card">
     <h3>📍 Finn oss</h3>
-    <p>Gamle Kleppestøvegen 2<br>5300 Kleppestø</p>
+    <p class="salon-address"><strong>Gamle Kleppestøvegen 2</strong><br>5300 Kleppestø</p>
+    <p class="salon-location-note">Vi ligger i <strong>1. etasje</strong>, ved hovedinngangen.</p>
     <iframe src="https://www.google.com/maps?q=Gamle+Kleppestøvegen+2,+5300+Kleppestø&output=embed"
       width="100%" height="200" style="border:0;border-radius:12px;" title="Kart til VIBE"></iframe>
   </div>
