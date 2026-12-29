@@ -202,13 +202,6 @@ button.action{
     <span aria-hidden="true">›</span>
   </a>
 
-  <div class="shortcut-grid" aria-label="Snarveier">
-    <button class="shortcut" onclick="goTo('prices')"><span class="shortcut-icon">✂</span><span>Priser</span></button>
-    <button class="shortcut" onclick="goTo('staff')"><span class="shortcut-icon">✦</span><span>Ansatte</span></button>
-    <button class="shortcut" onclick="goTo('game')"><span class="shortcut-icon">▣</span><span>Spill</span></button>
-    <button class="shortcut" onclick="goTo('journey')"><span class="shortcut-icon">♡</span><span>Min hårreise</span></button>
-  </div>
-
   <div class="power-card">
     <div class="power-kicker">✦ DAGENS POWERBOOST</div>
     <div id="powerMessage" class="power-message">DU ER UNIK</div>
@@ -292,6 +285,11 @@ button.action{
 <!-- INFO -->
 <section id="info">
   <div class="card">
+    <h3>♡ Min hårreise</h3>
+    <p>Ta vare på før- og etterbildene dine.</p>
+    <button class="action" onclick="goTo('journey')">Åpne Min hårreise</button>
+  </div>
+  <div class="card">
     <h3>📍 Finn oss</h3>
     <p>Gamle Kleppestøvegen 2<br>5300 Kleppestø</p>
     <iframe src="https://www.google.com/maps?q=Gamle+Kleppestøvegen+2,+5300+Kleppestø&output=embed"
@@ -304,6 +302,7 @@ button.action{
   <button data-section="live" onclick="show('live', this)" class="active"><span aria-hidden="true">●</span><span>LIVE</span></button>
   <button data-section="prices" onclick="show('prices', this)"><span aria-hidden="true">✂</span><span>PRISER</span></button>
   <button data-section="staff" onclick="show('staff', this)"><span aria-hidden="true">✦</span><span>ANSATTE</span></button>
+  <button data-section="game" onclick="show('game', this)"><span aria-hidden="true">✧</span><span>VIBE GAME</span></button>
   <button data-section="info" onclick="show('info', this)"><span aria-hidden="true">ⓘ</span><span>INFO</span></button>
 </nav>
 
