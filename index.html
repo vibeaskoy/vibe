@@ -131,10 +131,14 @@ a.action:visited,a.action:hover,a.action:active{color:#fff!important;text-decora
   backdrop-filter:blur(14px);
 }
 .bottom-nav button{
-  flex:1;background:none;border:0;color:rgba(255,255,255,.78);
-  font-size:11px;padding:12px 2px;cursor:pointer;
+  flex:1;min-width:0;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;
+  background:none;border:0;color:rgba(255,255,255,.72);
+  font-size:10px;letter-spacing:.06em;padding:8px 4px;cursor:pointer;
 }
+.bottom-nav button span:first-child{font-size:17px;line-height:1;}
 .bottom-nav button.active{color:var(--pink-light);font-weight:800;}
+.bottom-nav button.active span:first-child{filter:drop-shadow(0 0 5px rgba(255,155,197,.45));}
 input,textarea{width:100%;padding:8px;border-radius:10px;border:1px solid #ccc;}
 button.action{
   display:block;width:100%;margin-top:14px;padding:13px;
@@ -264,12 +268,10 @@ button.action{
 
 <!-- MENY -->
 <nav class="bottom-nav" aria-label="Hovedmeny">
-  <button data-section="live" onclick="show('live', this)" class="active">Live</button>
-  <button data-section="prices" onclick="show('prices', this)">Priser</button>
-  <button data-section="staff" onclick="show('staff', this)">Ansatte</button>
-  <button data-section="game" onclick="show('game', this)">Spill</button>
-  <button data-section="journey" onclick="show('journey', this)">Min hårreise</button>
-  <button data-section="info" onclick="show('info', this)">Info</button>
+  <button data-section="live" onclick="show('live', this)" class="active"><span aria-hidden="true">●</span><span>LIVE</span></button>
+  <button data-section="prices" onclick="show('prices', this)"><span aria-hidden="true">✂</span><span>PRISER</span></button>
+  <button data-section="staff" onclick="show('staff', this)"><span aria-hidden="true">✦</span><span>ANSATTE</span></button>
+  <button data-section="info" onclick="show('info', this)"><span aria-hidden="true">ⓘ</span><span>INFO</span></button>
 </nav>
 
 <script>
